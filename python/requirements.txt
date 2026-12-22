@@ -1,0 +1,7 @@
+# VoiceNgon dùng MLX-Audio làm engine OmniVoice duy nhất trên Apple Silicon.
+mlx>=0.33.0
+mlx-audio>=0.6.13
+numpy>=1.26
+# Used while building the self-contained Whisper runtime. Released apps use
+# the bundled binary under vendor/whisper and do not import system packages.
+faster-whisper==1.2.1

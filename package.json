@@ -1,0 +1,39 @@
+{
+  "name": "voicengon",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "electron/voice-ngon.cjs",
+  "description": "VoiceNgon local voice creation workspace powered by OmniVoice.",
+  "scripts": {
+    "dev": "node scripts/start-local.js",
+    "dev:server": "node --watch server/index.js",
+    "dev:client": "vite",
+    "build": "vite build",
+    "prepare:vendor-whisper": "node scripts/prepare-vendor-whisper.js",
+    "prepare:vendor-omnivoice-mlx": "node scripts/prepare-vendor-omnivoice-mlx.js",
+    "prepare:runtime": "npm run prepare:vendor-whisper && npm run prepare:vendor-omnivoice-mlx",
+    "prepare:resource-manifest": "node scripts/create-resource-manifest.mjs",
+    "diagnose:acceleration": "node scripts/diagnose-acceleration.mjs",
+    "optimize:library": "node scripts/optimize-voice-library.mjs --apply",
+    "verify:runtime": "node scripts/verify-bundled-runtime.js",
+    "package:mac": "node scripts/assert-package-target.mjs mac && npm run build && npm run prepare:runtime && npm run prepare:resource-manifest && npm run verify:runtime -- --full && electron-builder --config electron-builder.cjs --mac dmg --publish never",
+    "start": "NODE_ENV=production node server/index.js",
+    "check": "node scripts/check-syntax.mjs",
+    "test": "node --test shared/*.test.js src/*.test.js",
+    "test:python": "cd python && ../vendor/omnivoice/darwin-arm64/python/bin/python3.11 -m unittest discover -p 'test_*.py'"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "multer": "^2.0.2",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.0.4",
+    "electron": "^44.2.0",
+    "electron-builder": "^26.0.12",
+    "vite": "^7.1.5"
+  }
+}
