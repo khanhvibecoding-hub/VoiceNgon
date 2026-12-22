@@ -2,6 +2,7 @@
   "name": "voicengon",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "main": "electron/voice-ngon.cjs",
   "description": "VoiceNgon local voice creation workspace powered by OmniVoice.",

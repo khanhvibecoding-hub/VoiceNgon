@@ -5,3 +5,5 @@ numpy>=1.26
 # Used while building the self-contained Whisper runtime. Released apps use
 # the bundled binary under vendor/whisper and do not import system packages.
 faster-whisper==1.2.1
+# faster-whisper 1.2.1 lỗi với PyAV 19 (av.open bỏ tham số metadata_errors).
+av<19
