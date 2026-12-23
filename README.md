@@ -1,5 +1,7 @@
 # VoiceNgon
 
+Link Google Drive, bản dmg có kèm theo 8526 giọng mẫu sẵn: https://drive.google.com/file/d/1cDdn7IrdGB-Hha05o5ytidVUEHFRJS6o/view?usp=sharing
+
 Tạo giọng nói AI ngay trên máy Mac của bạn. Miễn phí, mã nguồn mở, không cần API key,
 không giới hạn số ký tự mỗi tháng. Văn bản và giọng nói không rời khỏi máy.
 
